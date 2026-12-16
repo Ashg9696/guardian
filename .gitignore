@@ -1,0 +1,31 @@
+# Local runtime environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Live daemon state, SQLite WAL databases, Named Pipe HMAC tokens & logs (NEVER COMMIT)
+state/
+logs/
+runs/
+worktrees/
+_salidas/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.token
+*.lock
+*.jsonl
+*.jsonl.zst
+*.jsonl.gz
+
+# Local machine configurations & secrets (NEVER COMMIT)
+guardian.json
+*.local.json
+.env
+.env.*
+!.env.example

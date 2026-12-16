@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "mode": "actuar",
+  "pipe_name": "\\\\.\\pipe\\guardian-bus",
+  "max_trace_depth": 12,
+  "default_role": "FULLSTACK_RELEASE",
+  "default_cwd": "C:\\Projects\\my-workspace",
+  "allowed_roots": [
+    "C:\\Projects"
+  ],
+  "concurrency": {
+    "elastic": true,
+    "commit_ceiling_pct": 78.0,
+    "min_free_commit_gb": 16.0,
+    "backpressure_wait_s": 45.0,
+    "base_lanes": {
+      "codex": 6,
+      "claude": 6,
+      "antigravity": 6,
+      "cursor": 4,
+      "grok": 16
+    },
+    "max_lanes": {
+      "codex": 16,
+      "claude": 16,
+      "antigravity": 14,
+      "cursor": 10,
+      "grok": 32
+    }
+  },
+  "watchdog": {
+    "enabled": true,
+    "reconcile_interval_s": 60,
+    "event_debounce_ms": 120,
+    "fast_wakeup_post_exit_s": 10,
+    "wakeup_backoff_s": [30, 180, 600],
+    "wakeup_max": 3,
+    "max_task_age_s": 86400
+  },
+  "shield": {
+    "enabled": true,
+    "fast_interval_s": 60,
+    "deep_interval_s": 1800,
+    "switches": {
+      "kill_leaks": true,
+      "kill_zombies": true,
+      "reapply_power": false,
+      "disable_broken_tasks": true
+    },
+    "leaks": {
+      "limits_gb": {
+        "node.exe": 28.0,
+        "chrome-headless-shell.exe": 10.0,
+        "pytest.exe": 24.0,
+        "python.exe": 28.0
+      },
+      "commit_pct_ram": 90.0,
+      "global_floor_gb": 6.0,
+      "max_kills_in_window": 4,
+      "kill_window_s": 600
+    },
+    "protected_ports": [8791, 4317, 7420],
+    "protected_tasks": ["Guardian-Daemon"]
+  },
+  "worktrees": {
+    "root": "C:\\Projects\\worktrees",
+    "repo_root": "C:\\Projects\\my-workspace",
+    "master_node_modules": "",
+    "subproject_rel": ""
+  },
+  "projects": {}
+}
